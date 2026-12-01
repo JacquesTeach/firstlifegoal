@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B1 Grammar & Vocabulary Quiz 2</title>
+
+<style>
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#eef2f7;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#6b2c91;
+}
+
+.info{
+    background:#f4ecff;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+input[type=text]{
+    width:300px;
+    padding:8px;
+}
+
+.progress{
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.question-card{
+    display:none;
+}
+
+.question-card.active{
+    display:block;
+}
+
+.option{
+    display:block;
+    margin:10px 0;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+button{
+    background:#6b2c91;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    margin-right:8px;
+}
+
+.correct{
+    color:green;
+}
+
+.incorrect{
+    color:#c00000;
+}
+
+.topic-summary{
+    background:#f7f7f7;
+    padding:10px;
+    margin-top:15px;
+    border-radius:6px;
+}
+
+@media print{
+    button{
+        display:none;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Grammar & Vocabulary Quiz 2</h1>
+
+<div class="info">
+    <p><strong>Topics:</strong></p>
+    <ol>
+        <li>Future with will</li>
+        <li>Future with going to</li>
+        <li>Suffixes (-ful, -ment, -al)</li>
+        <li>Prefixes (in-, un-, im-)</li>
+        <li>Comparative Adjectives (Positive)</li>
+    </ol>
+
+    Student Name:
+    <input type="text" id="studentName">
+</div>
+
+<div class="progress" id="progress"></div>
+
+<div id="quizContainer"></div>
+
+<br>
+
+<button onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button onclick="submitQuiz()">Submit Quiz</button>
+
+<div id="results"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+/* FUTURE WITH WILL */
+
+{
+topic:"Future with Will",
+question:"I think the weather _____ sunny tomorrow.",
+options:[
+"will be",
+"is going to be",
+"is being",
+"has been"
+],
+answer:"will be",
+explanation:"We often use 'I think' with will for predictions."
+},
+
+{
+topic:"Future with Will",
+question:"Don't worry. I _____ help you carry those bags.",
+options:[
+"help",
+"am helping",
+"will help",
+"helped"
+],
+answer:"will help",
+explanation:"Will is commonly used for spontaneous decisions."
+},
+
+{
+topic:"Future with Will",
+question:"I'm sure she _____ the exam.",
+options:[
+"passes",
+"is passing",
+"will pass",
+"pass"
+],
+answer:"will pass",
+explanation:"Future prediction."
+},
+
+{
+topic:"Future with Will",
+question:"The phone is ringing. I _____ it.",
+options:[
+"answer",
+"answered",
+"am answering",
+"will answer"
+],
+answer:"will answer",
+explanation:"Instant decision."
+},
+
+{
+topic:"Future with Will",
+question:"Scientists think temperatures _____ in the future.",
+options:[
+"increase",
+"will increase",
+"are increased",
+"increased"
+],
+answer:"will increase",
+explanation:"Future prediction."
+},
+
+/* GOING TO */
+
+{
+topic:"Going To",
+question:"Look at those clouds! It _____ rain.",
+options:[
+"will",
+"is going to",
+"going",
+"would"
+],
+answer:"is going to",
+explanation:"Evidence-based prediction."
+},
+
+{
+topic:"Going To",
+question:"She _____ study medicine at university next year.",
+options:[
+"is going to",
+"will going to",
+"goes to",
+"has going to"
+],
+answer:"is going to",
+explanation:"Planned intention."
+},
+
+{
+topic:"Going To",
+question:"They bought paint because they _____ the house.",
+options:[
+"are going to decorate",
+"will decorated",
+"decorating",
+"decorate"
+],
+answer:"are going to decorate",
+explanation:"Existing plan."
+},
+
+{
+topic:"Going To",
+question:"We _____ visit Bangkok during the holidays.",
+options:[
+"are going to",
+"will going",
+"going",
+"has going"
+],
+answer:"are going to",
+explanation:"Future plan."
+},
+
+{
+topic:"Going To",
+question:"He saved money because he _____ a new laptop.",
+options:[
+"is going to buy",
+"buys",
+"bought",
+"buying"
+],
+answer:"is going to buy",
+explanation:"Planned future action."
+}
+
+/* SUFFIXES (-ful, -ment, -al) */
+
+{
+topic:"Suffixes",
+question:"The manager thanked everyone for their _____ during the project.",
+options:[
+"helpfulness",
+"helpful",
+"helpfully",
+"help"
+],
+answer:"helpfulness",
+explanation:"The sentence requires a noun. 'Helpfulness' is the correct noun form."
+},
+
+{
+topic:"Suffixes",
+question:"The company made an important _____ about employee training.",
+options:[
+"announce",
+"announcement",
+"announcing",
+"announcer"
+],
+answer:"announcement",
+explanation:"Announcement is the correct noun formed with -ment."
+},
+
+{
+topic:"Suffixes",
+question:"Good communication is _____ in a successful team.",
+options:[
+"essential",
+"essence",
+"essentially",
+"essentiality"
+],
+answer:"essential",
+explanation:"An adjective is needed after 'is'."
+},
+
+{
+topic:"Suffixes",
+question:"The students were _____ when the exam was cancelled.",
+options:[
+"thankful",
+"thank",
+"thankfully",
+"thanks"
+],
+answer:"thankful",
+explanation:"Thankful is the correct adjective ending in -ful."
+},
+
+{
+topic:"Suffixes",
+question:"Environmental issues receive a lot of _____ attention today.",
+options:[
+"government",
+"govern",
+"governed",
+"governor"
+],
+answer:"government",
+explanation:"Government is the correct noun form."
+},
+
+/* PREFIXES (in-, un-, im-) */
+
+{
+topic:"Prefixes",
+question:"It is _____ to leave classroom equipment on the floor.",
+options:[
+"unsafe",
+"safe",
+"safely",
+"safety"
+],
+answer:"unsafe",
+explanation:"The prefix un- creates the opposite meaning."
+},
+
+{
+topic:"Prefixes",
+question:"The instructions were _____, so nobody understood them.",
+options:[
+"clear",
+"unclear",
+"clarify",
+"clearly"
+],
+answer:"unclear",
+explanation:"Unclear means 'not clear'."
+},
+
+{
+topic:"Prefixes",
+question:"Arriving late for every lesson is _____.",
+options:[
+"responsible",
+"irresponsible",
+"responsibly",
+"responsibility"
+],
+answer:"irresponsible",
+explanation:"The prefix ir- creates the opposite meaning."
+},
+
+{
+topic:"Prefixes",
+question:"The information was _____ because some facts were missing.",
+options:[
+"complete",
+"incomplete",
+"completely",
+"completion"
+],
+answer:"incomplete",
+explanation:"Incomplete means 'not complete'."
+},
+
+{
+topic:"Prefixes",
+question:"It is _____ to expect perfect results after one day of study.",
+options:[
+"realistic",
+"unrealistic",
+"realistically",
+"realism"
+],
+answer:"unrealistic",
+explanation:"Unrealistic means 'not realistic'."
+},
+
+/* COMPARATIVE ADJECTIVES (POSITIVE) */
+
+{
+topic:"Comparatives",
+question:"This laptop is _____ than the one I bought last year.",
+options:[
+"more reliable",
+"most reliable",
+"reliable",
+"as reliable"
+],
+answer:"more reliable",
+explanation:"A comparison between two things requires the comparative form."
+},
+
+{
+topic:"Comparatives",
+question:"Today is _____ than yesterday.",
+options:[
+"warmer",
+"warmest",
+"warm",
+"more warm"
+],
+answer:"warmer",
+explanation:"Short adjectives usually take -er."
+},
+
+{
+topic:"Comparatives",
+question:"The train is _____ than travelling by bus.",
+options:[
+"faster",
+"fastest",
+"fast",
+"more fastest"
+],
+answer:"faster",
+explanation:"Fast becomes faster in the comparative form."
+},
+
+{
+topic:"Comparatives",
+question:"A tablet is often _____ than a desktop computer.",
+options:[
+"more portable",
+"most portable",
+"portable",
+"portablest"
+],
+answer:"more portable",
+explanation:"Longer adjectives use 'more'."
+},
+
+{
+topic:"Comparatives",
+question:"This exercise is _____ than the previous one.",
+options:[
+"easier",
+"easiest",
+"easy",
+"more easiest"
+],
+answer:"easier",
+explanation:"Easy changes to easier in the comparative form."
+}
+];
+
+let current=0;
+
+function shuffle(array){
+    return array.sort(()=>Math.random()-0.5);
+}
+
+questions.forEach(q=>shuffle(q.options));
+
+const quizContainer=document.getElementById('quizContainer');
+
+questions.forEach((q,index)=>{
+    const div=document.createElement('div');
+    div.className='question-card';
+    if(index===0) div.classList.add('active');
+
+    div.innerHTML=`
+        <h3>Question ${index+1}</h3>
+        <p><strong>${q.topic}</strong></p>
+        <p>${q.question}</p>
+        ${q.options.map(option=>`
+            <label class="option">
+                <input type="radio"
+                       name="q${index}"
+                       value="${option}">
+                ${option}
+            </label>
+        `).join('')}
+    `;
+
+    quizContainer.appendChild(div);
+});
+
+function updateProgress(){
+    document.getElementById("progress").innerHTML=
+    `Question ${current+1} of ${questions.length}`;
+}
+
+function nextQuestion(){
+    if(current<questions.length-1){
+        document.querySelectorAll('.question-card')[current]
+            .classList.remove('active');
+        current++;
+        document.querySelectorAll('.question-card')[current]
+            .classList.add('active');
+        updateProgress();
+    }
+}
+
+function previousQuestion(){
+    if(current>0){
+        document.querySelectorAll('.question-card')[current]
+            .classList.remove('active');
+        current--;
+        document.querySelectorAll('.question-card')[current]
+            .classList.add('active');
+        updateProgress();
+    }
+}
+
+function submitQuiz(){
+
+    let score=0;
+    let review="";
+
+    questions.forEach((q,index)=>{
+
+        const selected=document.querySelector(
+          `input[name=q${index}]:checked`
+        );
+
+        const answer=selected
+            ? selected.value
+            : "No answer";
+
+        const correct=answer===q.answer;
+
+        if(correct) score++;
+
+        review += `
+        <p class="${correct ? 'correct':'incorrect'}">
+        <strong>Q${index+1}</strong><br>
+        Your answer: ${answer}<br>
+        Correct answer: ${q.answer}<br>
+        Explanation: ${q.explanation}
+        </p>`;
+    });
+
+    document.getElementById('results').innerHTML=
+    `
+    <h2>
+    ${document.getElementById('studentName').value}
+    </h2>
+
+    <h2>
+    Score: ${score}/${questions.length}
+    (${Math.round(score/questions.length*100)}%)
+    </h2>
+
+    <button onclick="window.print()">
+    Print Results
+    </button>
+
+    <h3>Review</h3>
+
+    ${review}
+    `;
+}
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
