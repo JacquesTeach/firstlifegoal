@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>B1 Grammar & Vocabulary Quiz 1</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef2f7;margin:0;padding:20px;color:#222}
+.container{max-width:950px;margin:auto;background:white;padding:25px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+h1{color:#6b2c91}.meta{background:#f4edfa;padding:12px;border-radius:8px}
+.question{display:none}.active{display:block}.option{display:block;margin:10px 0;padding:10px;border:1px solid #ccc;border-radius:6px}
+button{padding:10px 18px;border:none;border-radius:6px;background:#6b2c91;color:#fff;cursor:pointer}
+#result{margin-top:20px}.correct{color:#14833b}.wrong{color:#b00020}
+.progress{margin:10px 0;font-weight:bold}
+</style>
+</head>
+<body><div class='container'>
+<h1>B1 Grammar & Vocabulary Quiz 1</h1>
+<div class='meta'>Topics 1–5: Word Families, There is/are, Present Continuous (affirmative & negative), There's vs It's</div>
+<div class='progress' id='progress'></div>
+<div id='quiz'></div>
+<div style='margin-top:15px'>
+<button onclick='prevQ()'>Previous</button>
+<button onclick='nextQ()'>Next</button>
+<button onclick='submitQuiz()'>Submit Quiz</button>
+</div>
+<div id='result'></div>
+</div>
+<script>
+const questions=[
+{t:'Word Families',q:'The company plans to ___ production next year.',o:['increase','increasement','increasingly','increaseful'],a:'increase',e:'After plan to, use the base verb.'},
+{t:'Word Families',q:'Her ___ helped the team choose the best option.',o:['decide','decision','decisive','deciding'],a:'decision',e:'A noun is needed as the subject.'},
+{t:'Word Families',q:'We need to ___ the problem quickly.',o:['solve','solution','solver','solvingly'],a:'solve',e:'After need to, use a verb.'},
+{t:'Word Families',q:'The new policy brought a positive ___.',o:['changing','change','changed','changeful'],a:'change',e:'A noun is required.'},
+{t:'Word Families',q:'The manager will ___ the results tomorrow.',o:['announce','announcement','announcer','announced'],a:'announce',e:'After will, use the base verb.'},
+{t:'There is/are',q:'___ a book on the desk.',o:['There are','There is','There be','There were'],a:'There is',e:'Book is singular.'},
+{t:'There is/are',q:'___ two buses outside.',o:['There is','There are','There was','There\'s'],a:'There are',e:'Plural noun requires are.'},
+{t:'There is/are',q:'___ some milk in the fridge.',o:['There are','There is','There have','There were'],a:'There is',e:'Milk is uncountable.'},
+{t:'There is/are',q:'___ many students in the hall.',o:['There are','There is','It is','There was'],a:'There are',e:'Students is plural.'},
+{t:'There is/are',q:'___ an apple and two oranges on the table.',o:['There are','There is','There were','There be'],a:'There is',e:'Agreement follows the first noun.'},
+{t:'PC Affirmative',q:'She ___ a report now.',o:['writes','is writing','write','written'],a:'is writing',e:'Now signals present continuous.'},
+{t:'PC Affirmative',q:'They ___ football at the moment.',o:['played','play','are playing','playing'],a:'are playing',e:'At the moment requires present continuous.'},
+{t:'PC Affirmative',q:'I ___ dinner right now.',o:['cook','am cooking','cooked','cooking'],a:'am cooking',e:'Right now shows current action.'},
+{t:'PC Affirmative',q:'We ___ for the bus.',o:['wait','waited','are waiting','waits'],a:'are waiting',e:'Action happening now.'},
+{t:'PC Affirmative',q:'He ___ to music currently.',o:['listens','listen','is listening','listening'],a:'is listening',e:'Currently suggests present continuous.'},
+{t:'PC Negative',q:'She ___ TV now.',o:['isn\'t watching','doesn\'t watching','not watching','wasn\'t watching'],a:'isn\'t watching',e:'Negative present continuous uses be + not + verb-ing.'},
+{t:'PC Negative',q:'I ___ today because I am sick.',o:['am not working','not work','don\'t working','wasn\'t work'],a:'am not working',e:'Current temporary situation.'},
+{t:'PC Negative',q:'They ___ for the test at the moment.',o:['aren\'t studying','didn\'t study','not studying','doesn\'t study'],a:'aren\'t studying',e:'Negative present continuous.'},
+{t:'PC Negative',q:'We ___ lunch now.',o:['aren\'t having','not have','haven\'t','don\'t having'],a:'aren\'t having',e:'Use be + not + having.'},
+{t:'PC Negative',q:'He ___ attention currently.',o:['not pays','isn\'t paying','doesn\'t paying','wasn\'t paying'],a:'isn\'t paying',e:'Correct negative continuous form.'},
+{t:'There\'s / It\'s',q:'___ a problem with the computer.',o:['Its','There\'s','It\'s','They\'re'],a:'There\'s',e:'There\'s introduces existence.'},
+{t:'There\'s / It\'s',q:'___ raining outside.',o:['There\'s','It\'s','Its','There are'],a:'It\'s',e:'Weather uses it.'},
+{t:'There\'s / It\'s',q:'Look! ___ a cat in the garden.',o:['It\'s','Its','There\'s','There'],a:'There\'s',e:'Introducing a thing that exists.'},
+{t:'There\'s / It\'s',q:'___ important to arrive on time.',o:['There\'s','It\'s','There are','There'],a:'It\'s',e:'It is + adjective.'},
+{t:'There\'s / It\'s',q:'___ three chairs in the room.',o:['It\'s','Its','There are','There\'s'],a:'There are',e:'Plural noun requires there are.'}
+];
+questions.forEach(q=>q.o.sort(()=>Math.random()-0.5));
+let current=0;const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{let d=document.createElement('div');d.className='question'+(i===0?' active':'');d.id='q'+i;d.innerHTML='<h3>Question '+(i+1)+'</h3><p><b>'+q.t+':</b> '+q.q+'</p>'+q.o.map(o=>'<label class="option"><input type="radio" name="qq'+i+'" value="'+o+'"> '+o+'</label>').join('');quiz.appendChild(d);});
+function show(){document.querySelectorAll('.question').forEach((x,i)=>x.classList.toggle('active',i===current));document.getElementById('progress').textContent='Question '+(current+1)+' of '+questions.length;}
+function nextQ(){if(current<questions.length-1){current++;show();}}
+function prevQ(){if(current>0){current--;show();}}
+function submitQuiz(){let s=0;let out='';questions.forEach((q,i)=>{let c=document.querySelector('input[name=qq'+i+']:checked');let ans=c?c.value:'No answer';if(ans===q.a){s++;}out+='<p class="'+(ans===q.a?'correct':'wrong')+'"><b>Q'+(i+1)+':</b> Your answer: '+ans+' | Correct: '+q.a+'<br><em>'+q.e+'</em></p>';});document.getElementById('result').innerHTML='<h2>Score: '+s+'/'+questions.length+' ('+Math.round(s/questions.length*100)+'%)</h2><h3>Review</h3>'+out;}
+show();
+</script></body></html>
